@@ -1,0 +1,221 @@
+[
+  {
+    "repo": "NVIDIA/cudaq-pulse",
+    "n": 939,
+    "url": "https://github.com/NVIDIA/cudaq-pulse/pull/939",
+    "sha": "dc597e15398af8f9978a3dc09ccaf385849fe09d",
+    "taken": "2026-12-12T12:30:00+00:00",
+    "status": "permission",
+    "title": "Add runnable examples for pulse compilation and loading",
+    "items": [],
+    "approvals": [
+      "docs",
+      "sanitizers",
+      "ci"
+    ],
+    "asked": 0,
+    "older": 0,
+    "approved": 0,
+    "pendingReview": 1,
+    "recent": 0,
+    "missing": [],
+    "passed": 0,
+    "conflict": false,
+    "files": 4,
+    "plus": 84,
+    "minus": 0,
+    "comments": 0,
+    "author": "oj9o",
+    "mergedAt": null,
+    "mergeSha": null,
+    "openedAt": "2026-12-12T11:33:29Z",
+    "branch": "main"
+  },
+  {
+    "repo": "microsoft/data-formulator",
+    "n": 543,
+    "url": "https://github.com/microsoft/data-formulator/pull/543",
+    "sha": "8b3fd92eb64d6f05ef9e744fbb68bb6cfea56354",
+    "taken": "2026-12-12T12:30:00+00:00",
+    "status": "reported",
+    "title": "Add Arabic translations to the Data Formulator UI",
+    "items": [
+      {
+        "name": "license/cla",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      }
+    ],
+    "approvals": [],
+    "asked": 0,
+    "older": 0,
+    "approved": 0,
+    "pendingReview": 0,
+    "recent": 0,
+    "missing": [],
+    "passed": 1,
+    "conflict": false,
+    "files": 15,
+    "plus": 3361,
+    "minus": 3,
+    "comments": 0,
+    "author": "oj9o",
+    "mergedAt": null,
+    "mergeSha": null,
+    "openedAt": "2026-12-12T12:13:00Z",
+    "branch": "dev"
+  },
+  {
+    "repo": "IBM/watsonx-developer-hub",
+    "n": 163,
+    "url": "https://github.com/IBM/watsonx-developer-hub/pull/163",
+    "sha": "91c0ae7364ab9be67fdaae0b3a54820365b3b5c5",
+    "taken": "2026-12-12T12:30:00+00:00",
+    "status": "permission",
+    "title": "Add a contract analysis agent with verified clause excerpts",
+    "items": [
+      {
+        "name": "DCO",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      }
+    ],
+    "approvals": [
+      "PR checks"
+    ],
+    "asked": 0,
+    "older": 0,
+    "approved": 0,
+    "pendingReview": 0,
+    "recent": 0,
+    "missing": [],
+    "passed": 1,
+    "conflict": false,
+    "files": 13,
+    "plus": 502,
+    "minus": 0,
+    "comments": 0,
+    "author": "oj9o",
+    "mergedAt": null,
+    "mergeSha": null,
+    "openedAt": "2026-12-12T11:41:30Z",
+    "branch": "main"
+  },
+  {
+    "repo": "canonical/charmed-hpc-docs",
+    "n": 214,
+    "url": "https://github.com/canonical/charmed-hpc-docs/pull/214",
+    "sha": "486b9e966c0069fe808365f74bebabe98aa0be4b",
+    "taken": "2026-12-12T12:30:00+00:00",
+    "status": "permission",
+    "title": "docs: use sentence case in table headers",
+    "items": [
+      {
+        "name": "docs/readthedocs.com:canonical-charmedhpc",
+        "code": "pass",
+        "source": "status",
+        "state": "success"
+      }
+    ],
+    "approvals": [
+      "Automatic doc checks",
+      "docs tests"
+    ],
+    "asked": 0,
+    "older": 0,
+    "approved": 0,
+    "pendingReview": 2,
+    "recent": 0,
+    "missing": [],
+    "passed": 1,
+    "conflict": false,
+    "files": 7,
+    "plus": 14,
+    "minus": 14,
+    "comments": 0,
+    "author": "oj9o",
+    "mergedAt": null,
+    "mergeSha": null,
+    "openedAt": "2026-12-12T11:33:29Z",
+    "branch": "main"
+  },
+  {
+    "repo": "ibm-granite/granite-tsfm",
+    "n": 566,
+    "url": "https://github.com/ibm-granite/granite-tsfm/pull/566",
+    "sha": "db93b801f0b82151da892ffd61ddcda28212b65d",
+    "taken": "2026-12-12T12:37:58+00:00",
+    "status": "merged",
+    "title": "Preserve decoder quantiles in FlowState forecasts",
+    "items": [
+      {
+        "name": "build (3.12)",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      },
+      {
+        "name": "build (3.14)",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      },
+      {
+        "name": "build (3.13)",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      },
+      {
+        "name": "build (3.11)",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      },
+      {
+        "name": "build (3.12)",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      },
+      {
+        "name": "build (3.13)",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      },
+      {
+        "name": "build (3.12)",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      },
+      {
+        "name": "DCO",
+        "code": "pass",
+        "source": "check",
+        "state": "success"
+      }
+    ],
+    "approvals": [],
+    "asked": 0,
+    "older": 0,
+    "approved": 1,
+    "pendingReview": 3,
+    "recent": 0,
+    "missing": [],
+    "passed": 8,
+    "conflict": false,
+    "files": 2,
+    "plus": 38,
+    "minus": 3,
+    "comments": 0,
+    "author": "oj9o",
+    "mergedAt": "2026-12-08T13:53:33Z",
+    "mergeSha": "4033eaee2c5548016bdb7b19f4ab60e4e0971532",
+    "openedAt": "2026-12-04T05:39:36Z",
+    "branch": "main"
+  }
+]

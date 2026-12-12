@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Track public GitHub contributions in English or Emirati Arabic. See checks, reviews and changes at the latest revision.">
+<meta name="author" content="Mouza AlDarmaki">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src data: blob:; form-action 'none'; base-uri 'none'">
+<title>PR Compass · Mouza AlDarmaki</title>
+<style>:root{--ink:#142e40;--mid:#526877;--teal:#006d61;--mint:#74efd3;--line:#d9e5e6;--bg:#f3f7f7;--navy:#0a2134}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit;min-width:0}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;border-radius:9px;padding:0;cursor:pointer;font-weight:550;min-height:38px;transition:.16s}
+button:hover{color:var(--teal)}button:disabled{opacity:.58;cursor:wait}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:3px solid #2fb4b0;outline-offset:3px}
+[hidden],#reply:empty,#notice:empty,#addError:empty{display:none!important}
+.wrap{width:min(1110px,92%);margin:auto}
+.flex,.bar,.brand,#numbers,#filters,#nav,.kicker,.headline,.state,.measures,.legend,footer{display:flex;align-items:center;gap:12px}
+.bar,#nav,footer,.dialogTitle,.headline{justify-content:space-between}
+.sky{background:radial-gradient(ellipse at 20% 110%,#185957,transparent 61%),linear-gradient(115deg,#102d40,#091c30 82%);color:#fff}
+html[dir=ltr] .sky{background:radial-gradient(ellipse at 80% 110%,#185957,transparent 61%),linear-gradient(115deg,#091c30,#102d40)}
+.bar{height:73px;border-bottom:1px solid #ceeef626}.brand{font-weight:700;font-size:22px;letter-spacing:-.8px}
+.controls button{border:1px solid #81cccb66;color:#fff;padding:7px 14px;font-size:14px}
+.controls button:hover{background:#284758}#new{background:var(--mint);border-color:transparent;color:#092a35}#new:hover{background:#adffed}#lang{border-color:transparent}
+.hero{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(340px,1fr);align-items:center;gap:24px;padding:9px 0 44px;min-height:302px}
+.kicker{font-size:13px;color:#b5d6df;gap:9px}.kicker:before,.pin:before,.state:before{content:"";display:inline-block;height:7px;width:7px;border-radius:8px;background:currentColor;flex:none}
+.kicker:before{color:var(--mint);box-shadow:0 0 0 4px #79eac718}
+h1{font-size:clamp(24px,3vw,36px);font-weight:650;margin:10px 0 5px;line-height:1.4}html[lang=en] h1{letter-spacing:-1px}
+#insight{font-size:15px;color:#c2dbe1;max-width:590px}
+#numbers{margin-top:24px;gap:0}.metric{display:grid;justify-items:start;gap:4px;padding-inline:clamp(12px,2vw,32px);border-radius:0;border-inline-start:1px solid #e1ffff30}
+.metric:first-child{border:0;padding-inline-start:0}.metric:hover{color:var(--mint)}.metric b{font:600 31px/1.12 -apple-system,Arial,sans-serif;letter-spacing:-1px}
+.metric span{font-size:13px;font-weight:500;color:#c6dbe0}
+#map{position:relative;max-width:475px;width:100%;aspect-ratio:480/248;user-select:none;justify-self:center}
+#rose,#pins{position:absolute;inset:0;width:100%;height:100%}.pin{position:absolute;transform:translate(-50%,-50%);border-radius:30px;padding:3px 10px;min-height:29px;white-space:nowrap;font-size:12px;background:#102e40;color:#fff;box-shadow:0 4px 18px #0002;border:1px solid #73b4b655;letter-spacing:.1px}
+.pin:before{background:var(--pin);box-shadow:0 0 0 3px #ffffff15}.pin:hover{background:#295465;color:white;border-color:var(--mint)}
+.console{background:#fff;padding:12px 17px;margin-top:-32px;position:relative;box-shadow:0 6px 20px #0d38470b;border:1px solid var(--line);border-radius:16px}
+#searchIcon{display:flex;color:var(--teal);padding-inline-start:4px}
+#query{flex:1;height:42px;border:none;padding:0 4px;font-size:16px;background:#fff}
+#query::placeholder{color:#617884}.primary{background:var(--teal);color:white;padding:9px 20px}.primary:hover{background:#00534b;color:#fff}
+#tips{padding-inline-start:38px;gap:7px;margin-top:7px;flex-wrap:wrap}
+#tips button{background:#edf5f5;border-radius:18px;padding:4px 12px;font-weight:500;min-height:28px;font-size:13px;color:#255a60}#tips button:hover{background:#d5f3ed}
+#nav{border-bottom:1px solid var(--line);margin:17px 0 13px}#filters{gap:18px;flex-wrap:wrap}
+.tab{font-size:14px;gap:7px;white-space:nowrap;color:var(--mid);border-bottom:3px solid transparent;border-radius:0;padding:8px 1px 12px}
+.tab b{min-width:20px;padding:0 4px;border-radius:6px;font:600 12px/20px -apple-system,Arial,sans-serif;background:#e2ebed}
+.tab[aria-pressed=true]{border-bottom-color:var(--teal);color:var(--teal)}
+.tab[aria-pressed=true] b{color:#fff;background:var(--teal)}
+#notice,#reply,#empty{padding:13px 16px;background:#fff1d5;color:#644500;border-radius:10px;margin:12px 0}#reply,#empty{background:#e1f3ee;color:#174e4c}
+#empty{padding:28px;text-align:center}small,.caption{font-size:12px;color:var(--mid)}
+#rows{display:grid;gap:9px}.entry{background:white;border-radius:14px;border:1px solid var(--line);box-shadow:0 2px 6px #06263704;scroll-margin:20px}.entry.open{border-color:#8bbcb1}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(152px,18%) 165px 36px;align-items:center;gap:17px;padding:16px 19px}
+.ident{gap:15px;min-width:0}.project{min-width:0}.badge{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px;font:700 17px/1 Arial;letter-spacing:-.9px}
+.repo{color:#416372;font:550 12px/1.55 Menlo,Consolas,monospace;overflow-wrap:anywhere;display:inline-block}
+.title{display:block;text-align:start;font-size:15px;min-height:0;line-height:1.43;letter-spacing:-.14px;margin:3px 0 4px;border-radius:4px;font-weight:600;overflow-wrap:anywhere}
+html[dir=rtl] .title{text-align:right}.measures{gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mid)}
+.plus{color:#067356}.minus{color:#b43e3f}.state{gap:7px;border-radius:8px;font-weight:600;font-size:13px;width:fit-content;padding:5px 10px}
+.permission{color:#815006;background:#fff2d7}.reported{color:#016555;background:#e1f7ef}.merged{color:#60409a;background:#eee9fb}.bad{color:#9b3036;background:#ffebe7}.other{color:#415b73;background:#e9f0f3}
+.signals{font-size:13px;color:#375664}.signals small,.side small{display:block;margin-top:4px}
+.icon{border:1px solid var(--line);width:35px;min-height:35px;color:#3e5969;flex:none}
+.icon:hover{background:#ecf8f6}.open .more{transform:rotate(180deg)}
+.details{background:#f9fcfc;border-top:1px solid var(--line);border-radius:0 0 14px 14px;padding:17px 20px;font-size:14px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.details h3{margin-bottom:7px;font-size:14px}
+.line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:13px}
+.proofBtn{color:#624692;min-height:28px;justify-content:start;font-size:13px}.links{margin-top:15px;gap:18px;flex-wrap:wrap;font-weight:550;font-size:13px}
+.links button{color:var(--teal);min-height:28px}.links .remove{margin-inline-start:auto;color:#913b43}
+.change{background:#e2f4f0;color:var(--teal);padding:7px 12px;border-radius:8px;margin-bottom:12px}
+.error{color:#a03c36}.facts{margin-top:8px;color:var(--mid)}.facts code{background:#e3edee;padding:2px 5px;border-radius:5px}
+footer{margin:20px 0 40px;font-size:13px;color:var(--mid);align-items:baseline}footer p{margin-top:10px;max-width:810px}.by{white-space:nowrap}summary{cursor:pointer}
+dialog{width:min(93vw,530px);border:0;background:white;color:var(--ink);border-radius:17px;padding:25px;box-shadow:0 20px 80px #051c303d}
+dialog::backdrop{background:#081f32aa;backdrop-filter:blur(4px)}
+h2{font-size:21px}.dialogTitle{margin-bottom:17px}dialog p{margin:14px 0;color:var(--mid);font-size:14px}
+#url{width:100%;padding:11px;border:1px solid #acc3c9;margin-top:7px;border-radius:9px;font-size:14px}
+#addError{color:#a43332}#proof{width:min(94vw,760px)}#certificate{width:100%;height:auto;display:block;border-radius:9px}#links{flex-wrap:wrap;gap:18px}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr) 37%;gap:10px}.metric{padding-inline:15px}.metric span{font-size:12px}.pin{font-size:10px;min-height:24px;padding:4px 7px}.grid{grid-template-columns:minmax(0,1fr) 156px 36px;gap:13px}.signals,#count{display:none}#filters{gap:11px}}
+@media(max-width:740px){.bar{height:63px}.brand{font-size:17px;gap:5px}.brand svg{width:29px}.controls,.bar{gap:6px}.controls button{min-height:35px;padding:6px 9px;font-size:13px}.wide{display:none}
+.hero{display:block;padding:22px 0 57px;min-height:0}#map{display:none}h1{font-size:25px}#insight{font-size:14px}.metric{padding-inline:12px;flex:1}.metric:last-child{padding-inline-end:0}.metric b{font-size:25px}
+#numbers{margin-top:18px}.metric span{line-height:1.3}.console{padding:9px 10px 11px}#tips{padding:0;gap:5px}#tips button{font-size:12px;padding:4px 9px}#question{gap:5px}#query{font-size:15px}#ask{padding:8px 11px}#searchIcon{padding:0}
+#nav{margin-top:11px}#filters{gap:3px 13px}#filters button{padding:5px 0;font-size:13px}
+.grid{grid-template-columns:1fr 35px;gap:9px;padding:14px}.ident{grid-column:1;gap:10px;align-items:start}.badge{height:34px;width:34px;font-size:14px;border-radius:10px}.side{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-inline-start:44px}.side small{margin:0}.more{grid-row:1;grid-column:2}.state{font-size:12px;padding:4px 8px}.title{font-size:14px}.repo{font-size:12px}.measures{gap:7px}
+.cols{grid-template-columns:1fr;gap:10px}.details{padding:14px}.line{font-size:12px}.links{gap:12px}dialog{padding:18px}footer{flex-wrap:wrap;gap:15px}#links .primary{width:100%}}
+@media(max-width:385px){.brand{font-size:15px}#lang{padding:4px}.metric{padding-inline:7px}.metric span,#tips button{font-size:11px}.controls button{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div class="sky">
+<header class="wrap bar">
+<div class="brand" dir="ltr"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><circle cx="21" cy="21" r="17" stroke="#74efd3" fill="none" stroke-width="1.4"/><path d="M21 0v8M0 21h8M34 21h8M21 34v8" stroke="#74efd3" stroke-width="1.5"/><path d="M33 9 25 25 9 33 17 17Z" fill="#74efd3"/><path d="M9 33 17 17 25 25Z" fill="#fff"/><circle cx="21" cy="21" r="2.6" fill="#11333f"/></svg> PR Compass</div>
+<div class="flex controls"><button id="new"></button><button id="refresh"></button><button id="lang"></button></div>
+</header>
+<section class="wrap hero">
+<div class="story"><div class="kicker" id="asof"></div><h1 id="headline"></h1>
+<p id="insight"></p><div id="numbers"></div></div>
+<div id="map" dir="ltr"><svg id="rose" viewBox="0 0 480 248" width="480" height="248" aria-hidden="true"></svg><div id="pins"></div></div>
+</section>
+</div>
+<main class="wrap">
+<div class="console"><form id="question" class="flex"><label for="query" id="searchIcon"></label><input id="query" maxlength="150" autocomplete="off" dir="auto"><button type="submit" id="ask" class="primary"></button></form>
+<div id="tips" class="flex"></div></div>
+<div id="notice" role="alert"></div>
+<div id="nav"><div id="filters"></div><span class="caption" id="count"></span></div>
+<div id="reply" role="status"></div><div id="rows"></div>
+<div id="empty" hidden></div>
+<footer><details><summary id="how"></summary><p id="method"></p><p id="privacy"></p></details>
+<a class="by" dir="ltr" rel="noopener noreferrer" href="https://github.com/oj9o" target="_blank">Mouza AlDarmaki ↗</a></footer>
+</main>
+<dialog id="create" aria-labelledby="addTitle"><div class="flex dialogTitle"><h2 id="addTitle"></h2><button class="icon close" type="button"></button></div><form id="add">
+<label id="urlLabel" for="url"></label><input id="url" type="text" dir="ltr" placeholder="https://github.com/owner/repo/pull/123" required maxlength="260">
+<p id="public"></p><p id="addError" role="alert"></p><button id="fetch" class="primary"></button></form></dialog>
+<dialog id="proof" aria-labelledby="proofTitle"><div class="flex dialogTitle"><h2 id="proofTitle"></h2><button class="icon close" type="button"></button></div><canvas id="certificate" width="1600" height="900"></canvas><p id="aboutProof"></p><div id="links" class="flex"></div></dialog>
+<script>/* PR Compass — public, read-only GitHub data. No account or API key needed. */
+'use strict';
+const Compass = (() => {
+  function parse(s) {
+    const m = String(s).trim().match(/^(?:https:\/\/github\.com\/)?([a-z0-9][a-z0-9-]{0,38})\/([a-z0-9._-]{1,100})(?:\/pull\/|#)([1-9][0-9]{0,8})\/?$/i);
+    if (!m || ['.', '..'].includes(m[2])) throw Error('badURL');
+    const repo = m[1]+'/'+m[2], n=+m[3];
+    return {repo,n,url:'https://github.com/'+repo+'/pull/'+n};
+  }
+  function proof(r) {
+    // An open PR may have a test merge SHA. Never present it as a merged contribution.
+    if (r.status!=='merged' || !r.mergedAt || !Number.isFinite(Date.parse(r.mergedAt)) ||
+        !/^[a-f0-9]{40}$/i.test(r.mergeSha||'') || !/^[a-z0-9-]+(?:\[bot\])?$/i.test(r.author||'')) return null;
+    let p;
+    try { p=parse(r.url); } catch { return null; }
+    if (p.repo!==r.repo || p.n!==r.n) return null;
+    return {url:p.url, author:r.author, time:r.mergedAt, sha:r.mergeSha, title:r.title,
+      commit:'https://github.com/'+p.repo+'/commit/'+r.mergeSha};
+  }
+  function delta(a,b) {
+    if(!a || a.url.toLowerCase()!==b.url.toLowerCase())return [];
+    const out=[];
+    const change=(k,before,after)=>{if(before!==after)out.push({k,before,after});};
+    change('sha',a.sha.slice(0,9),b.sha.slice(0,9));
+    change('comments',a.comments,b.comments);
+    if(!b.missing.length&&!a.missing.length || ['merged','closed'].includes(b.status))
+      change('status',a.status,b.status);
+    if(![...a.missing,...b.missing].includes('reviews')){
+      for(const key of ['asked','approved','recent','older']) change(key,a[key],b[key]);
+    }
+    if(!a.missing.length&&!b.missing.length) {
+      change('passed',a.passed,b.passed);
+      change('held',a.approvals.length,b.approvals.length);
+      const signature=r=>JSON.stringify([...r.items.map(i=>[i.source,i.name,i.state]),
+        ...r.approvals.map(i=>['pending',i])].sort());
+      if(signature(a)!==signature(b) && a.passed===b.passed && a.approvals.length===b.approvals.length)
+        out.push({k:'checks'});
+    }
+    change('pendingReview',a.pendingReview,b.pendingReview);
+    return out;
+  }
+  const hard = ['failure','error','timed_out','startup_failure'];
+  const soft = ['cancelled','stale','skipped','neutral'];
+  function normalize(id, pr, data, taken = new Date().toISOString()) {
+    const {repo,n,url}=parse(id);
+    if (pr.number!==n || pr.base?.repo?.full_name?.toLowerCase()!==repo.toLowerCase() ||
+        pr.base?.repo?.private!==false || !/^[a-f0-9]{40}$/i.test(pr.head?.sha)) throw Error('mismatch');
+    const sha=pr.head.sha, missing=[], items=[], approvals=[], reviewers=new Map();
+    const partial = k => {if (!missing.includes(k)) missing.push(k);};
+    const list=(key,prop)=>{
+      const raw=data[key], list=prop?raw?.[prop]:raw;
+      if (!Array.isArray(list)) {partial(key); return [];}
+      if (list.length===100 || raw.total_count>list.length || (raw.sha && raw.sha!==sha)) partial(key);
+      if (raw.sha && raw.sha!==sha) return [];
+      return list;
+    };
+    function signal(name,state,source) {
+      const label=String(name||source).slice(0,120);
+      if (state==='action_required') { if(!approvals.includes(label)) approvals.push(label);return;}
+      const code=state==='success'?'pass':hard.includes(state)?'fail':soft.includes(state)?'other':'pending';
+      items.push({name:label,code,source,state:String(state||'pending')});
+    }
+    for (const c of list('check','check_runs')) {
+      if(c.head_sha!==sha){partial('check');continue;}
+      signal(c.name,c.conclusion||c.status,'check');
+    }
+    for (const s of list('status','statuses')) signal(s.context,s.state,'status');
+    // A run may also have separate jobs. Never count a successful workflow a second time.
+    const latest=new Map();
+    for (const w of list('workflows','workflow_runs')) {
+      if(w.head_sha!==sha || !['pull_request','pull_request_target'].includes(w.event)) continue;
+      if (w.pull_requests?.length && !w.pull_requests.some(p=>p.number===n)) continue;
+      const key=String(w.workflow_id||w.name)+':'+w.event;
+      const prev=latest.get(key);
+      if(!prev || Number(w.id)>Number(prev.id)) latest.set(key,w);
+    }
+    for(const w of latest.values()) {
+      const state=w.conclusion||w.status;
+      if (state!=='success') signal(w.name,state,'workflow');
+    }
+    const reviews=list('reviews').slice().sort((a,b)=>String(a.submitted_at).localeCompare(String(b.submitted_at))||a.id-b.id);
+    for (const r of reviews){
+      if (r.user?.login && ['APPROVED','CHANGES_REQUESTED','DISMISSED'].includes(r.state)) reviewers.set(r.user.login,r);
+    }
+    const votes=Array.from(reviewers.values());
+    const changes=votes.filter(v=>v.state==='CHANGES_REQUESTED');
+    const recent = reviews.filter(r=>r.state==='COMMENTED' && r.commit_id===sha && r.body?.trim()).length;
+    const asked=changes.filter(v=>v.commit_id===sha).length;
+    const older=changes.length-asked;
+    const approved=votes.filter(v=>v.state==='APPROVED' && v.commit_id===sha).length;
+    const pendingReview=(pr.requested_reviewers||[]).length+(pr.requested_teams||[]).length;
+    const conflict=pr.mergeable===false || pr.mergeable_state==='dirty';
+    const fail=items.some(x=>x.code==='fail');
+    const waiting=items.some(x=>x.code==='pending');
+    const passed=items.filter(x=>x.code==='pass').length;
+    const ignored=items.some(x=>x.code==='other');
+    const status=pr.merged?'merged':pr.state==='closed'?'closed':conflict?'conflict':
+      asked?'changes':fail?'failure':older?'older':pr.draft?'draft':recent?'comment':
+      missing.length?'partial':approvals.length?'permission':waiting?'running':
+      ignored?'verify':pendingReview?'review':passed?'reported':'empty';
+    return {repo,n,url,sha,taken,status,author:pr.user?.login||null,openedAt:pr.created_at||null,
+      mergedAt:pr.merged?(pr.merged_at||null):null,mergeSha:pr.merged?(pr.merge_commit_sha||null):null,
+      branch:pr.base.ref||null,title:String(pr.title).slice(0,270),items,approvals,
+      asked,older,approved,pendingReview,recent,missing,passed,conflict,
+      files:pr.changed_files,plus:pr.additions,minus:pr.deletions,
+      comments:(pr.comments||0)+(pr.review_comments||0)};
+  }
+  const endpoint='https://api.github.com/repos/';
+  async function request(path,fetcher) {
+    const c=new AbortController(), h=setTimeout(()=>c.abort(),28000);
+    try {
+      const r=await fetcher(endpoint+path,{signal:c.signal,method:'GET',credentials:'omit',
+        headers:{Accept:'application/vnd.github+json'},referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'});
+      if (r.status===429 || (r.status===403 && r.headers?.get('x-ratelimit-remaining')==='0')) {
+        const err=Error('limit');
+        err.reset=Number(r.headers?.get('x-ratelimit-reset'))*1000||0;
+        throw err;
+      }
+      if(!r.ok) throw Error(r.status===404?'notFound':'network');
+      return await r.json();
+    } finally { clearTimeout(h); }
+  }
+  async function load(id, fetcher=fetch) {
+    const {repo,n}=parse(id), base=repo+'/', p=base+'pulls/'+n;
+    const pr=await request(p,fetcher), sha=pr.head?.sha;
+    if (!/^[a-f0-9]{40}$/i.test(sha)) throw Error('mismatch');
+    const parts={check:'commits/'+sha+'/check-runs?per_page=100',status:'commits/'+sha+'/status?per_page=100',
+      workflows:'actions/runs?head_sha='+sha+'&per_page=100',reviews:'pulls/'+n+'/reviews?per_page=100'};
+    const data={};
+    let limited=false,reset=0;
+    await Promise.all(Object.entries(parts).map(async ([k,path])=>{
+      try{data[k]=await request(base+path,fetcher);}catch(e){data[k]=null;if(e.message==='limit'){limited=true;reset=e.reset;}}
+    }));
+    const row=normalize(id,pr,data);
+    if(limited){row.limited=true;row.reset=reset;}
+    return row;
+  }
+  // Multinomial naive Bayes on local Arabic and English example questions.
+  // This model only selects a view. GitHub evidence alone determines the status.
+  const corpus={
+    todo:['أخطاء تواجهني', 'يباله تعديل', 'شو علي أسوي الحين', 'شو باقي علي', 'شو يحتاج شغل مني', 'وين الفشل', 'شو يحتاج تدخل', 'شو أسوي','أي طلب لازم أعدله','وين المشاكل اللي محتاجة تدخلي','شو يباله تصليح','شو أراجع اليوم','أبغي أشوف المطلوب مني','شو يبالي أعدل','شو فشل عندي','في تعارض أو خطأ','ملاحظات لازم أرد عليها','what needs my attention','show failed checks','which changes do I need to fix','action needed','what failed','show conflicts and failures','which ones need my action','fix review comments'],
+    hold:['المعلق ينتظرهم','معلقة عندهم','وين لازم موافقتهم','شو ينتظر موافقة الفريق','منو لازم يوافق','وين ناطرين الإذن','شو واقف عندهم','الموافقات المعلقة لتشغيل الفحوصات','وين ننتظر المراجعين','أي طلب ينتظر المشرف','شو معلق عند الفريق','waiting for permission','needs approval from maintainers','blocked on a maintainer','pending workflow approval','who must approve checks','waiting for the team'],
+    pass:['الفحوصات نجحت','شو نجح','الفحوصات اللي مشت كلها','الفحوصات الناجحة','عطني اللي اجتاز الاختبارات','اللي باللون الأخضر','طلبات ناجحة','checks passed','all checks green','passed tests','show successful checks','which tests succeeded','only passing checks'],
+    merged:['شو اندمج','وين المساهمات المدموجة','أي طلب دمجوه','اللي اندمجت','شو تم دمجه','المساهمات اللي انقبلت واندمجت','what got merged','merged pull requests','already merged','show merged work','what landed'],
+    changed:['شو تغير من أمس','في شي يديد','شو استوى من آخر مرة','أبغي المستجدات','آخر التغييرات','what changed recently','show updates','any new activity','since last refresh'],
+    all:['كل الطلبات','عرض جميع المشاريع','راوني كل شي','كل المساهمات','عرض الكل','كل المشاريع','رجعني للكل','show all','all contributions','all pull requests','everything','reset filters']
+  };
+  function words(t) {
+    return (t.toLowerCase().normalize('NFKC').replace(/[أإآ]/g,'ا').replace(/[ً-ٟـ]/g,'')
+      .match(/[a-z]+|[\u0621-\u064a]+/g)||[]).filter(w=>!['في','من','أي','اي','شو','اللي','هل','عندي','ممكن','وين','راوني','وريني','ورايني','عرض','أبغي','ابغي','ا','علي','me','the','is','for','any','what','of','do','are','show','i','my','which','on','to','that','a','ones','please','requests','pull','الفحوصات','checks','طلب','الطلبات','شي','tests'].includes(w));
+  }
+  const counts={},totals={},vocab=new Set();
+  for(const [key,examples] of Object.entries(corpus)){
+    counts[key]=new Map();totals[key]=0;
+    for (const w of words(examples.join(' '))){
+      vocab.add(w);totals[key]++; counts[key].set(w,(counts[key].get(w)||0)+1);
+    }
+  }
+  function intent(t){
+    if (/(?:^|\s)(?:not|no|except|without|don't|ما|مو|مب|غير|بدون|لا|الا|إلا)(?:\s|$)/i.test(t)) return null;
+    const x=words(t).filter(w=>vocab.has(w));
+    if(!x.length)return null;
+    const scored=Object.keys(counts).map(k=>[k,x.reduce((v,w)=>v+Math.log(((counts[k].get(w)||0)+0.5)/(totals[k]+0.5*vocab.size)),0)]).sort((a,b)=>b[1]-a[1]);
+    return scored[0][1]-scored[1][1]>0.72?scored[0][0]:null;
+  }
+  function matches(row,view) {
+    const done=['merged','closed'].includes(row.status);
+    if(view==='all')return true;
+    if(view==='changed')return !!row.changes?.length;
+    if(view==='merged')return row.status==='merged';
+    if(done)return false;
+    if(view==='todo')return ['changes','conflict','failure','older','comment','draft'].includes(row.status);
+    if(view==='hold')return !!row.approvals.length;
+    if(view==='pass')return !row.missing.length&&!row.approvals.length&&row.items.length>0&&row.items.every(x=>x.code==='pass');
+    return false;
+  }
+  return {parse,normalize,load,intent,matches,delta,proof};
+})();
+if(typeof module!=='undefined') module.exports=Compass;
+</script><script>const snapshot=[{"repo":"NVIDIA/cudaq-pulse","n":939,"url":"https://github.com/NVIDIA/cudaq-pulse/pull/939","sha":"dc597e15398af8f9978a3dc09ccaf385849fe09d","taken":"2026-12-12T12:30:00+00:00","status":"permission","title":"Add runnable examples for pulse compilation and loading","items":[],"approvals":["docs","sanitizers","ci"],"asked":0,"older":0,"approved":0,"pendingReview":1,"recent":0,"missing":[],"passed":0,"conflict":false,"files":4,"plus":84,"minus":0,"comments":0,"author":"oj9o","mergedAt":null,"mergeSha":null,"openedAt":"2026-12-12T11:33:29Z","branch":"main"},{"repo":"microsoft/data-formulator","n":543,"url":"https://github.com/microsoft/data-formulator/pull/543","sha":"8b3fd92eb64d6f05ef9e744fbb68bb6cfea56354","taken":"2026-12-12T12:30:00+00:00","status":"reported","title":"Add Arabic translations to the Data Formulator UI","items":[{"name":"license/cla","code":"pass","source":"check","state":"success"}],"approvals":[],"asked":0,"older":0,"approved":0,"pendingReview":0,"recent":0,"missing":[],"passed":1,"conflict":false,"files":15,"plus":3361,"minus":3,"comments":0,"author":"oj9o","mergedAt":null,"mergeSha":null,"openedAt":"2026-12-12T12:13:00Z","branch":"dev"},{"repo":"IBM/watsonx-developer-hub","n":163,"url":"https://github.com/IBM/watsonx-developer-hub/pull/163","sha":"91c0ae7364ab9be67fdaae0b3a54820365b3b5c5","taken":"2026-12-12T12:30:00+00:00","status":"permission","title":"Add a contract analysis agent with verified clause excerpts","items":[{"name":"DCO","code":"pass","source":"check","state":"success"}],"approvals":["PR checks"],"asked":0,"older":0,"approved":0,"pendingReview":0,"recent":0,"missing":[],"passed":1,"conflict":false,"files":13,"plus":502,"minus":0,"comments":0,"author":"oj9o","mergedAt":null,"mergeSha":null,"openedAt":"2026-12-12T11:41:30Z","branch":"main"},{"repo":"canonical/charmed-hpc-docs","n":214,"url":"https://github.com/canonical/charmed-hpc-docs/pull/214","sha":"486b9e966c0069fe808365f74bebabe98aa0be4b","taken":"2026-12-12T12:30:00+00:00","status":"permission","title":"docs: use sentence case in table headers","items":[{"name":"docs/readthedocs.com:canonical-charmedhpc","code":"pass","source":"status","state":"success"}],"approvals":["Automatic doc checks","docs tests"],"asked":0,"older":0,"approved":0,"pendingReview":2,"recent":0,"missing":[],"passed":1,"conflict":false,"files":7,"plus":14,"minus":14,"comments":0,"author":"oj9o","mergedAt":null,"mergeSha":null,"openedAt":"2026-12-12T11:33:29Z","branch":"main"},{"repo":"ibm-granite/granite-tsfm","n":566,"url":"https://github.com/ibm-granite/granite-tsfm/pull/566","sha":"db93b801f0b82151da892ffd61ddcda28212b65d","taken":"2026-12-12T12:37:58+00:00","status":"merged","title":"Preserve decoder quantiles in FlowState forecasts","items":[{"name":"build (3.12)","code":"pass","source":"check","state":"success"},{"name":"build (3.14)","code":"pass","source":"check","state":"success"},{"name":"build (3.13)","code":"pass","source":"check","state":"success"},{"name":"build (3.11)","code":"pass","source":"check","state":"success"},{"name":"build (3.12)","code":"pass","source":"check","state":"success"},{"name":"build (3.13)","code":"pass","source":"check","state":"success"},{"name":"build (3.12)","code":"pass","source":"check","state":"success"},{"name":"DCO","code":"pass","source":"check","state":"success"}],"approvals":[],"asked":0,"older":0,"approved":1,"pendingReview":3,"recent":0,"missing":[],"passed":8,"conflict":false,"files":2,"plus":38,"minus":3,"comments":0,"author":"oj9o","mergedAt":"2026-12-08T13:53:33Z","mergeSha":"4033eaee2c5548016bdb7b19f4ab60e4e0971532","openedAt":"2026-12-04T05:39:36Z","branch":"main"}];'use strict';
+const $=id=>document.getElementById(id);
+let ar=true, view='all', rows=snapshot.slice(), busy=false, progress='', note='', selected=false;
+const current=new Set(), failed=new Set();
+const t=(a,e)=>ar?a:e;
+function el(tag,text,cls,dir){
+  const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;if(dir)e.dir=dir;return e;
+}
+function link(label,url,cls) {
+  const a=el('a',label,cls);a.href=url;a.rel='noopener noreferrer';a.target='_blank';return a;
+}
+const fmt=s=>new Date(s).toLocaleString(ar?'ar-AE-u-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Dubai'});
+const names=()=>({
+  all:t('الكل','All'),todo:t('تحتاج تدخّلي','My action'),hold:t('بانتظار الإذن','Needs permission'),
+  pass:t('الفحوصات ناجحة','Checks passed'),merged:t('مدمجة','Merged'),changed:t('المستجدات','Changes')
+});
+const statuses=()=>({
+  permission:[t('بانتظار الإذن','Needs permission'),t('تشغيل الفحوصات يحتاج موافقة الفريق.','The workflows need a maintainer’s approval to run.'),'hold'],
+  reported:[t('الفحوصات ناجحة','Reported checks passed'),t('ما ظهر فشل في النتائج المتاحة. قرار الدمج عند الفريق.','The reported checks passed. The project still decides on merging.'),'good'],
+  merged:[t('تم الدمج','Merged'),t('اندمجت المساهمة في المشروع.','This contribution has been merged.'),'merged'],
+  closed:[t('مغلق','Closed'),t('أُغلق الطلب من دون دمج. راجع النقاش لمعرفة السبب.','Closed without merging. See the discussion for the reason.'),''],
+  changes:[t('مطلوب تعديل','Changes requested'),t('راجع طلبات التعديل على نفس النسخة.','Review the requested changes on this revision.'),'bad'],
+  failure:[t('فحص فشل','Check failed'),t('راجع سجل الفحص وقارنه بالنسخة الأصلية قبل تحديد السبب.','Review the logs and compare against the base before assigning a cause.'),'bad'],
+  conflict:[t('تعارض','Conflict'),t('راجع التغييرات المتعارضة مع الفرع الأساسي.','Resolve the conflict with the base branch.'),'bad'],
+  older:[t('مراجعة سابقة','Earlier review'),t('قارن الملاحظات السابقة بآخر تعديل قبل إعادة العمل.','Compare the earlier requests with the latest changes.'),'hold'],
+  comment:[t('ملاحظة للمراجعة','Review note'),t('راجع الملاحظة على آخر نسخة. قد لا تحتاج تعديلًا.','Read the review note on the latest version. A change may be unnecessary.'),'hold'],
+  draft:[t('مسودة','Draft'),t('راجع المسودة قبل تحويلها إلى طلب جاهز.','Check the draft before requesting review.'),''],
+  partial:[t('بيانات ناقصة','Partial data'),t('بعض البيانات غير متاحة أو تجاوزت صفحة واحدة. راجع GitHub.','Some results are unavailable or exceed one page. Check GitHub.'),'hold'],
+  review:[t('بانتظار المراجعة','Awaiting review'),t('الفريق استلم طلب مراجعة.','A reviewer has been requested.'),''],
+  running:[t('قيد الانتظار','Pending'),t('في فحوصات ما ظهرت نتيجتها بعد.','Some checks have not reported a result yet.'),''],
+  verify:[t('تحقق من الفحوصات','Check details'),t('في نتائج ملغاة أو محايدة أو متخطاة.','A check was cancelled, neutral, stale or skipped.'),''],
+  empty:[t('ما ظهرت نتائج','No results yet'),t('ما وصل فحص لآخر نسخة حتى الآن.','No check result is available for this revision.'),'']
+});
+const opened=new Set(), compared=new Set();
+const counts=k=>rows.filter(x=>Compass.matches(x,k)).length;
+const inFlight=()=>rows.filter(x=>!['closed','merged'].includes(x.status));
+const safeStatus=r=>['permission','reported','merged'].includes(r.status)?r.status:Compass.matches(r,'todo')?'bad':'other';
+const personal=r=>r.author==='oj9o'?'Mouza AlDarmaki · @oj9o':'@'+r.author;
+const appSymbols={add:'M12 5v14M5 12h14',reload:'M20 5v6h-6M20 11a8 8 0 1 0-2.1 6.5',go:'m6 9 6 6 6-6',close:'m6 6 12 12M6 18 18 6',search:'M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0',save:'M12 2v14m-5-5 5 5 5-5M4 16v5h16v-5'};
+function svg(tag,attrs){
+ const a=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ Object.entries(attrs).forEach(([k,v])=>a.setAttribute(k,v));return a;
+}
+function icon(k){
+ const a=svg('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':1.8,'aria-hidden':true});
+ a.append(svg('path',{d:appSymbols[k]}));return a;
+}
+function btn(name,cls,click){const b=el('button',name,cls);b.type='button';b.onclick=click;return b;}
+function compass(){
+ const s=$('rose');s.replaceChildren();
+ const ring=(r,opacity)=>s.append(svg('circle',{cx:240,cy:124,r,stroke:'#8ed4ca',fill:'none',opacity}));
+ for(let i=0;i<=8;i++)ring(39+22*i,i<4?.23:.1);
+ for(let i=0;i<72;i++){
+   const a=i*Math.PI/36, x=Math.sin(a),y=Math.cos(a),len=i%3?5:10;
+   s.append(svg('line',{x1:240+x*101,y1:124+y*101,x2:240+x*(101+len),y2:124+y*(101+len),stroke:'#b9f6df',opacity:i%3?.26:.59}));
+ }
+ for(const [x,y,l] of [[240,12,'N'],[240,244,'S'],[120,128,'W'],[360,128,'E']]){
+   const tag=svg('text',{x,y,fill:'#a3d9dc','font-size':11,'text-anchor':'middle'});tag.textContent=l;s.append(tag);
+ }
+ const arr=svg('g',{transform:'translate(240 124) rotate(32)'});
+ for (const [d,c] of [['M0 -73 14 0 0 -8Z','#79efd1'],['M0 -73 -14 0 0 -8Z','#38a79f'],['M0 73 -14 0 0 8Z','#93bdca'],['M0 73 14 0 0 8Z','#e3f7fa']])
+  arr.append(svg('path',{d,fill:c}));
+ arr.append(svg('circle',{r:9,fill:'#143c48',stroke:'#75e1cf','stroke-width':2}),svg('circle',{r:3,fill:'#fff'}));s.append(arr);
+}
+function pins(){
+ $('pins').replaceChildren();
+ const coords=[[21,24],[82,25],[11,56],[82,72],[28,86]];
+ const colors={permission:'#ffcf7b',reported:'#75f2d5',merged:'#c6a6ff',bad:'#ff9180',other:'#def5ff'};
+ rows.slice(0,5).forEach((r,i)=>{
+  const firm=r.repo.split('/')[0],short=firm.length>12?firm.slice(0,10)+'…':firm;
+  const p=btn(short+' #'+r.n,'pin',()=>{
+    view='all';selected=false;$('query').value='';opened.add(r.url);render();
+    $('row'+i).scrollIntoView({block:'center',behavior:'instant'});$('toggle'+i).focus({preventScroll:true});
+  });
+  p.style.left=coords[i][0]+'%';p.style.top=coords[i][1]+'%';p.style.setProperty('--pin',colors[safeStatus(r)]);
+  p.setAttribute('aria-label',r.repo+' #'+r.n+' · '+statuses()[r.status][0]);$('pins').append(p);
+ });
+}
+function showProof(r){
+ const proof=Compass.proof(r);if(!proof)return;
+ const canvas=$('certificate'),g=canvas.getContext('2d');g.save();g.direction='ltr';g.textAlign='left';
+ const grad=g.createLinearGradient(0,0,1600,900);grad.addColorStop(0,'#0a1e32');grad.addColorStop(1,'#13484c');g.fillStyle=grad;g.fillRect(0,0,1600,900);
+ for(let i=0;i<15;i++){g.beginPath();g.arc(1395,275,84+i*35,0,Math.PI*2);g.strokeStyle='rgba(117,234,207,0.12)';g.lineWidth=1.6;g.stroke();}
+ g.save();g.translate(1370,218);g.rotate(.54);
+ for(const [sign,col] of [[1,'#6df3d0'],[-1,'#dff9ff']]){
+  g.beginPath();g.moveTo(0,-sign*135);g.lineTo(-25,0);g.lineTo(0,-sign*19);g.lineTo(25,0);g.closePath();g.fillStyle=col;g.fill();
+ }
+ g.restore();
+ function write(s,x,y,size,color,weight=550,max=1400){
+   g.font=weight+' '+size+'px -apple-system,Arial,sans-serif';g.fillStyle=color;
+   let out=String(s).replace(/[\u202a-\u202e\u2066-\u2069]/g,'');
+   while(out.length>1&&g.measureText(out).width>max)out=out.slice(0,-1);
+   g.fillText(out.length<s.length?out+'…':out,x,y,max);
+ }
+ write('PR COMPASS     /     OPEN SOURCE',90,104,27,'#8fe5cf');
+ write('MERGED    ·    '+new Date(proof.time).toISOString().slice(0,10)+' UTC',90,201,30,'#83efd3');
+ write(r.repo+'  #'+r.n,90,315,50,'#f7ffff',630,1090);
+ const words=proof.title.split(/\s+/);let first='';g.font='600 63px -apple-system,Arial,sans-serif';
+ while(words.length&&g.measureText(first+' '+words[0]).width<1340)first+=(first?' ':'')+words.shift();
+ write(first||words.shift(),90,431,63,'#fff',600,1380);if(words.length)write(words.join(' '),90,507,63,'#fff',600,1380);
+ write(personal(r),90,631,43,'#d8f7f3',550);
+ g.fillStyle='#416673';g.fillRect(90,694,1420,2);
+ write(proof.url.replace('https://',''),90,766,32,'#ffffff');
+ write('Merge commit   '+proof.sha.slice(0,12)+'    ·    '+r.files+' files changed',90,819,26,'#aacdd4');
+ g.restore();
+ canvas.setAttribute('aria-label',proof.title+' · '+personal(r)+' · '+proof.url);
+ const save=btn(t('حفظ الصورة','Save PNG'),'primary',()=>{
+  const a=el('a');a.download=r.repo.replace('/','-')+'-'+r.n+'.png';a.href=canvas.toDataURL('image/png');a.click();
+ });
+ save.prepend(icon('save'));
+ $('links').replaceChildren(save,link(t('طلب الدمج ↗','Pull request ↗'),proof.url),link(t('سجل الدمج ↗','Merge commit ↗'),proof.commit));
+ $('proof').showModal();
+}
+function card(r,i){
+ const status=statuses()[r.status],on=opened.has(r.url), box=el('article',null,'entry'+(on?' open':''));box.id='row'+i;
+ const grid=el('div',null,'grid'),id=el('div',null,'ident flex'), project=el('div',null,'project'),org=r.repo.split('/')[0];
+ const badge=el('span',org.slice(0,2).toUpperCase(),'badge','ltr');
+ const hues={NVIDIA:['#e8f6da','#45740e'],microsoft:['#e0efff','#1765a7'],IBM:['#e3ecfe','#2355aa'],canonical:['#ffebe0','#ae4109'],'ibm-granite':['#ede8ff','#6340a1']};
+ [badge.style.background,badge.style.color]=Object.hasOwn(hues,org)?hues[org]:['#dff1ee','#155d54'];
+ const repo=link(r.repo+' #'+r.n+' ↗',r.url,'repo');repo.dir='ltr';
+ const meta=el('div',null,'measures');
+ meta.append(el('span',t('الملفات ','Files ')+r.files),el('bdi','+'+r.plus,'plus','ltr'),el('bdi','−'+r.minus,'minus','ltr'),el('bdi',r.sha.slice(0,8),'','ltr'));
+ if(r.changes?.length)meta.append(el('b',t('تغيّر','Updated'),'plus'));
+ function toggle(){on?opened.delete(r.url):opened.add(r.url);box.replaceWith(card(r,i));$('toggle'+i).focus({preventScroll:true});}
+ const title=btn(r.title,'title',toggle);title.dir='auto';
+ project.append(repo,title,meta);id.append(badge,project);
+ const signals=el('div',null,'signals');
+ signals.append(el('div',r.approvals.length?t('بانتظار الإذن ','On hold ')+r.approvals.length:t('فحوصات ناجحة ','Passed checks ')+r.passed),
+  el('small',r.status==='merged'?t('تم الدمج ','Merged ')+r.mergedAt?.slice(0,10):t('طلبات مراجعة ','Review requests ')+r.pendingReview));
+ const side=el('div',null,'side');side.append(el('div',status[0],'state '+safeStatus(r)));
+ if(Compass.proof(r))side.append(btn(t('بطاقة الإنجاز ↗','Contribution card ↗'),'proofBtn',()=>showProof(r)));
+ else side.append(el('small',failed.has(r.url)?t('تعذّر التحديث','Refresh failed'):r.missing.length?t('قراءة جزئية','Partial data'):current.has(r.url)?t('قراءة جديدة','Updated'):t('نسخة محفوظة','Snapshot'),failed.has(r.url)||r.missing.length?'error':''));
+ const more=btn(null,'icon more',toggle);more.append(icon('go'));more.id='toggle'+i;
+ more.setAttribute('aria-label',t('تفاصيل ','Details for ')+r.repo);
+ for (const b of [more,title])b.setAttribute('aria-expanded',String(on));
+ grid.append(id,signals,side,more);box.append(grid);if(!on)return box;
+ const details=el('section',null,'details'),cols=el('div',null,'cols'),left=el('div'),right=el('div');
+ const fields={sha:t('النسخة','Revision'),status:t('الحالة','Status'),passed:t('فحوصات ناجحة','Passed'),held:t('بانتظار الإذن','On hold'),approved:t('موافقات','Approved'),asked:t('تعديلات','Change requests'),pendingReview:t('طلبات مراجعة','Reviews requested'),comments:t('تعليقات','Comments'),recent:t('ملاحظات جديدة','Comments on head'),older:t('ملاحظات سابقة','Prior requests'),checks:t('تغيّرت تفاصيل الفحوصات','Check details changed')};
+ if(r.changes?.length){
+  const diff=el('div',null,'change');
+  for(const c of r.changes){
+   const val=v=>c.k==='status'?statuses()[v][0]:v;
+   const d=el('div',fields[c.k]+' ');if(c.k!=='checks')d.append(el('bdi',val(c.before)+' → '+val(c.after),'','ltr'));diff.append(d);
+  }details.append(diff);
+ }
+ left.append(el('h3',t('الخطوة التالية','Next step')),el('p',status[1]));
+ const rev=el('p',t('الفرع المستهدف ','Base branch '),'facts');rev.append(el('code',r.branch||'—','','ltr'));left.append(rev);
+ if(r.approved||r.asked||r.comments)left.append(el('p',t('موافقات على النسخة ','Approvals on head ')+r.approved+' · '+t('التعليقات ','Comments ')+r.comments,'facts'));
+ left.append(el('small',fmt(r.taken)+t(' بتوقيت الإمارات',' GST')));
+ if(r.missing.length)left.append(el('p',t('بيانات ناقصة · ','Partial data · ')+r.missing.join(', '),'error'));
+ right.append(el('h3',t('الفحوصات','Checks')));
+ function line(k,v){const l=el('div',null,'line');l.append(el('bdi',k,'','ltr'),el('span',v));right.append(l);}
+ for(const a of r.approvals)line(a,t('يلزم إذن','Permission required'));
+ for(const a of r.items)line(a.name,a.state==='success'?t('نجح','Passed'):a.state);
+ if(!r.items.length&&!r.approvals.length)right.append(el('p',t('ما ظهرت نتائج','No results reported')));
+ cols.append(left,right);
+ const tools=el('div',null,'links flex'),update=btn(t('تحديث الطلب','Refresh PR'),'',()=>refresh([r.url]));update.disabled=busy;
+ tools.append(link(t('الطلب ↗','Open PR ↗'),r.url),link(t('فرق الملفات ↗','View diff ↗'),r.url+'/files'),link(t('الفحوصات ↗','Checks ↗'),r.url+'/checks'),update);
+ if(!snapshot.some(x=>x.url.toLowerCase()===r.url.toLowerCase()))tools.append(btn(t('إزالة من العرض','Remove from view'),'remove',()=>{rows=rows.filter(o=>o.url!==r.url);opened.delete(r.url);render();}));
+ details.append(cols,tools);box.append(details);return box;
+}
+function select(v){view=v;selected=false;$('query').value='';render();}
+function render(){
+ document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=ar?'ar':'en';
+ const live=inFlight(),held=live.reduce((n,r)=>n+r.approvals.length,0);
+ const partial=rows.some(r=>failed.has(r.url)||r.missing.length), act=counts('todo');
+ const info={
+ lang:t('English','العربية'),asof:current.size?t('وقت القراءة في تفاصيل كل طلب','Read times are in each request'):t('نسخة محفوظة · 12 ديسمبر 2026','Saved snapshot · 12 Dec 2026'),
+ headline:act?t('في طلبات تحتاج تدخّلج','Your review is needed'):partial?t('في بيانات تحتاج تحقق','Some results are incomplete'):held?t('الدور على فرق المشاريع','Waiting on project teams'):t('ما ظهر طلب تعديل','No change request reported'),
+ insight:partial?t('راجعي وقت القراءة في كل بطاقة.','See each card for last read time.'):held?t('عدد عمليات التشغيل اللي تنتظر الإذن '+held+'، موزّعة على '+counts('hold')+' طلبات.','Workflows waiting for permission: '+held+' across '+counts('hold')+' pull requests.'):t('افتحي أي طلب لمراجعة الفحوصات وآخر نسخة.','Open a request to inspect its latest checks and revision.'),
+ ask:t('عرض','Show'),how:t('كيف تقرأ البوصلة النتائج؟','How does this work?'),
+ method:t('نقرأ أحدث نسخة من الطلب وفحوصاتها والمراجعات. التغييرات محسوبة من آخر قراءتين في هالجلسة. قد تتداخل التصفيات. نعرض أول 100 نتيجة من كل مصدر وننبّه عند النقص. نجاح الفحوصات ما يضمن الدمج.','We compare the latest two readings in this session, with up to 100 items per feed. Filters can overlap. Reported passes do not imply approval.'),
+ privacy:t('مصنّف نصي محلي يفهم أسئلة قصيرة بالإماراتي والإنجليزي ويختار التصفية. ما نرسل أسئلتج لأي جهة. كل تحديث يقرأ بيانات عامة من GitHub بدون تسجيل دخول. الطلبات المضافة مؤقتة.','A local classifier chooses filters from short Emirati Arabic or English queries. Questions stay on your device. Updates read public GitHub data without signing in. Added requests last for this session.'),
+ addTitle:t('إضافة طلب عام','Add a public pull request'),urlLabel:t('رابط GitHub','GitHub URL'),fetch:t('إضافة','Add PR'),
+ public:t('نقرأ بيانات الطلب فقط. ما نسوي أي تغيير في GitHub.','Read-only. Nothing will be changed on GitHub.'),
+ proofTitle:t('بطاقة المساهمة المدمجة','Merged contribution'),aboutProof:t('بطاقة شخصية من PR Compass، معها رابط الطلب وسجل الدمج.','Personal contribution record from PR Compass. The links below lead to the original PR and commit.')
+ };
+ for(const [k,v] of Object.entries(info))$(k).textContent=v;
+ for(const b of document.querySelectorAll('.close')){b.setAttribute('aria-label',t('إغلاق','Close'));b.replaceChildren(icon('close'));}
+ $('new').replaceChildren(icon('add'),el('span',t('إضافة طلب','Add PR'),'wide'));$('new').setAttribute('aria-label',t('إضافة طلب','Add PR'));
+ $('refresh').replaceChildren(icon('reload'),el('span',busy?progress:t('تحديث المفتوحة','Refresh open'),busy?'':'wide'));
+ $('refresh').setAttribute('aria-label',t('تحديث المفتوحة','Refresh open'));
+ $('new').disabled=$('lang').disabled=$('fetch').disabled=busy;$('refresh').disabled=busy||!live.length;
+ $('query').dir=$('query').value?'auto':document.documentElement.dir;
+ $('query').placeholder=t('اسألي بالإماراتي أو الإنجليزي…','Ask in English or Emirati Arabic…');$('query').setAttribute('aria-label',$('query').placeholder);
+ $('notice').textContent=note;
+ $('numbers').replaceChildren();
+ for(const [k,v,n] of [['all',rows.length,t('كل الطلبات','Requests')],['todo',act,t('تحتاج تدخّلي','My action')],['hold',counts('hold'),t('بانتظار الإذن','On hold')],['merged',counts('merged'),t('مدمجة','Merged')]]){
+  const m=btn(null,'metric',()=>select(k));m.append(el('b',v),el('span',n));$('numbers').append(m);
+ }
+ pins();
+ $('tips').replaceChildren();
+ for(const q of (ar?['شو باقي عليّ؟','شو واقف عندهم؟','شو اندمج؟','شو تغيّر؟']:['What needs attention?','Waiting for approval?','What got merged?','What changed?'])){
+  $('tips').append(btn(q,'',()=>{$('query').value=q;ask();}));
+ }
+ $('filters').replaceChildren();
+ for(const [k,label] of Object.entries(names())){
+   const b=btn(label,'tab',()=>{select(k);$('filters').querySelector('[aria-pressed=true]').focus({preventScroll:true});});b.append(el('b',counts(k)));b.setAttribute('aria-pressed',String(k===view));$('filters').append(b);
+ }
+ const shown=rows.filter(r=>Compass.matches(r,view));
+ $('count').textContent=shown.length+' / '+rows.length;
+ $('rows').replaceChildren(...shown.map(r=>card(r,rows.indexOf(r))));
+ $('empty').hidden=!!shown.length;
+ $('empty').textContent=view==='changed'?(compared.size?t('ما ظهر تغيير في الطلبات اللي تم تحديثها بنجاح.','No changes detected on successfully refreshed requests.'):t('حدّثي الطلبات للمقارنة مع آخر قراءة.','Refresh to compare with the previous reading.')):view==='todo'?t('ما ظهر إجراء مطلوب منج في البيانات المتاحة.','No action is indicated in the available data.'):t('ما في طلب مطابق.','No matches.');
+ $('reply').textContent=selected===null?t('جرّبي اسم المشروع أو اختاري من التصفيات.','Try a filter or a project name.'):selected?t('التصفية · ','Filter · ')+(names()[view]||view):'';
+}
+
+function ask(){
+ const q=$('query').value.trim().toLowerCase();
+ const k=Compass.intent(q);
+ const byName=q&&rows.filter(r=>r.repo.toLowerCase().includes(q)||'#'+r.n===q);
+ if(!k&&byName.length){
+  select('all');const i=rows.indexOf(byName[0]);opened.add(rows[i].url);render();$('row'+i).scrollIntoView({block:'center'});return;
+ }
+ view=k||'all';selected=k?true:null;render();
+ if(k==='merged'&&counts('merged')===1){const r=rows.find(x=>x.status==='merged');if(Compass.proof(r))showProof(r);}
+}
+let resetUntil=0;
+async function refresh(ids){
+ if(busy)return;busy=true;selected=false;note='';$('query').value='';
+ try{
+ for(let i=0;i<ids.length;i++){
+  progress=(i+1)+' / '+ids.length;render();const id=ids[i];
+  try{
+    if(Date.now()<resetUntil)throw Object.assign(Error('limit'),{reset:resetUntil});
+    const r=await Compass.load(id);
+    const index=rows.findIndex(x=>x.url.toLowerCase()===r.url.toLowerCase());
+    if(index<0)rows.unshift(r);
+    else{
+      const before=rows[index];r.changes=Compass.delta(before,r);
+      if(!before.missing.length&&!r.missing.length)compared.add(r.url);
+      rows[index]=r;current.delete(before.url);failed.delete(before.url);
+    }
+    current.add(id);failed.delete(id);
+    if(r.limited)throw Object.assign(Error('limit'),{reset:r.reset});
+  }catch(e){
+    failed.add(id);
+    if(e.message==='limit'){
+      resetUntil=e.reset||0;
+      note=t('وصلنا حد طلبات GitHub. المحاولة التالية ','GitHub request limit reached. Try again ')+(resetUntil?fmt(resetUntil)+' GST':t('لاحقًا.','later.'));
+      break;
+    }
+    note=e.message==='notFound'?t('الطلب غير موجود أو غير عام.','PR not found or not public.'):t('تعذّر التحديث. آخر قراءة موضّحة في التفاصيل.','Update failed. See the last read time in details.');
+  }
+ }
+ }finally{busy=false;render();}
+}
+$('new').onclick=()=>{$('addError').textContent='';$('create').showModal();$('url').focus();};
+$('refresh').onclick=()=>refresh(inFlight().map(r=>r.url));
+$('lang').onclick=()=>{ar=!ar;note='';render();};
+$('query').oninput=()=>{$('query').dir=$('query').value?'auto':document.documentElement.dir;};
+$('question').onsubmit=e=>{e.preventDefault();ask();};
+$('add').onsubmit=e=>{e.preventDefault();let ref;
+ try{ref=Compass.parse($('url').value);}catch{$('addError').textContent=t('استخدمي رابط طلب عام مثل github.com/owner/repo/pull/123','Enter a public URL like https://github.com/owner/repo/pull/123');return;}
+ $('create').close();$('url').value='';view='all';refresh([ref.url]);};
+for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
+$('searchIcon').append(icon('search'));compass();render();
+</script></body>
+</html>
